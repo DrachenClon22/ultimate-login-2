@@ -8,5 +8,5 @@ public interface IAuthable {
 
     public boolean tryAuth(String username, String input);
     public boolean tryAuth(Player player, String password);
-    public boolean checkPassword(String username, PlayerHashInfo hash);
+    public boolean сheckPassword(String username, PlayerHashInfo hash);
 }

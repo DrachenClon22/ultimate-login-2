@@ -16,7 +16,7 @@ public class TOTPAuth implements IAuthable {
     }
 
     @Override
-    public boolean checkPassword(String username, PlayerHashInfo hash) {
+    public boolean сheckPassword(String username, PlayerHashInfo hash) {
         return false;
     }
 }

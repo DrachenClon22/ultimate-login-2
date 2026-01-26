@@ -95,7 +95,7 @@ public class PasswordCommand implements CommandExecutor {
 							return true;
 						}
 
-						if (!authType.checkPassword(args[1], hash)) {
+						if (!authType.сheckPassword(args[1], hash)) {
 							AuthHandler.Logout(player, true);
 							return false;
 						}

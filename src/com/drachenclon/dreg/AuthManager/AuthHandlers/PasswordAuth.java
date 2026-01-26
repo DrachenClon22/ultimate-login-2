@@ -27,10 +27,10 @@ public class PasswordAuth implements IAuthable {
         return TryAuthWithPassword(player, input);
     }
 
-    private static boolean TryAuthWithPassword(Player player, String password) {
+    private boolean TryAuthWithPassword(Player player, String password) {
         return TryAuthWithPassword(player.getName(), password);
     }
-    private static boolean TryAuthWithPassword(String username, String password) {
+    private boolean TryAuthWithPassword(String username, String password) {
 
         //PlayerInstance playerInstance = PlayerRepo.GetPlayerInstance(username);
         PlayerHashInfo hashInfo;
@@ -39,7 +39,7 @@ public class PasswordAuth implements IAuthable {
         } catch (StringCantBeValidatedException e) {
             return false;
         }
-        boolean result = CheckPassword(password, hashInfo);
+        boolean result = сheckPassword(password, hashInfo);
 
         PlayerInstance player = PlayerRepo.GetPlayerInstance(username);
         if (!result) {
@@ -81,7 +81,9 @@ public class PasswordAuth implements IAuthable {
 
         return result;
     }
-    public boolean checkPassword(String rawPassword, PlayerHashInfo hashInfo) {
+
+    @Override
+    public boolean сheckPassword(String rawPassword, PlayerHashInfo hashInfo) {
         String passwordHash = HashBuilder.GetStringHash(rawPassword + hashInfo.GetSaltAsString());
         return hashInfo.GetPasswordHashAsString().equals(passwordHash);
     }
