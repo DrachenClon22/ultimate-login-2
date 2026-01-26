@@ -22,8 +22,6 @@ import com.drachenclon.dreg.SaltManager.SaltBuilder;
  */
 public final class AuthHandler {
 
-	public static
-
 	/**
 	 * @see {@link #TryAuthWithIp(username, ip)}
 	 */
