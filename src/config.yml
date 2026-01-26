@@ -60,6 +60,7 @@ lang:
     to_set_yourself: "&cTo change your own password, use &7/password change &c command"
     plugin_reloaded: "&7[UltimateLogin] &6Plugin reloaded"
     password_not_changeable: "&cAuth type is not supposed to have changeable password!"
+    try_totp: "&7To improve your account security, use a one-time code to log in: &6/totp enable &7or &6/totp help"
   ru:
     use_register_chat: "&7Чтобы зарегистрироваться, используй &6/register <пароль> <пароль>"
     use_login_chat: "&7Чтобы войти, используй &6/login <пароль>"
@@ -87,3 +88,4 @@ lang:
     to_set_yourself: "&cЧтобы изменить свой пароль, используй &7/password change"
     plugin_reloaded: "&7[UltimateLogin] &6Плагин перезагружен"
     password_not_changeable: "&cТип авторизации не предусматривает смену пароля!"
+    try_totp: "&7Для повышения безопасности аккаунта, используйте одноразовый код для входа: &6/totp enable &7или &6/totp help"
