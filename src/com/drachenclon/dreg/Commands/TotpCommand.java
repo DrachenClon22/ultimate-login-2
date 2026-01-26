@@ -70,6 +70,9 @@ public class TotpCommand implements CommandExecutor {
                         MessageHandler.SendMessageWithFormat(player, message);
                         return true;
                     }
+                    default: {
+                        return TOTPHandler.checkTOTPResult(args[0]);
+                    }
                 }
             }
             catch (IndexOutOfBoundsException e) {

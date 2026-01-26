@@ -47,6 +47,8 @@ public class LoginCommand implements CommandExecutor {
 				if (playerAuthMethod.tryAuth(player, args[0])) {
 					message = LanguageReader.GetLine("welcome_back");
 					PlayerRepo.RemovePlayer(player);
+
+					playerAuthMethod.onAuthFinish(player);
 				} else {	
 					if (hash == null) {
 						message = LanguageReader.GetLine("use_register_chat");
