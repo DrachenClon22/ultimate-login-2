@@ -1,5 +1,6 @@
 package com.drachenclon.dreg.Commands;
 
+import com.drachenclon.dreg.AuthManager.IAuthable;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -42,7 +43,8 @@ public class LoginCommand implements CommandExecutor {
 			
 			PlayerHashInfo hash = PlayerRepo.GetPlayerInstance(player).GetHashInfo();
 			if (args.length > 0) {
-				if (AuthHandler.TryAuthWithPassword(player, args[0])) {
+				IAuthable playerAuthMethod = AuthHandler.GetAuthHandler(hash);
+				if (playerAuthMethod.tryAuth(player, args[0])) {
 					message = LanguageReader.GetLine("welcome_back");
 					PlayerRepo.RemovePlayer(player);
 				} else {	

@@ -1,5 +1,7 @@
 package com.drachenclon.dreg.AuthManager;
 
+import com.drachenclon.dreg.AuthManager.AuthHandlers.PasswordAuth;
+import com.drachenclon.dreg.AuthManager.AuthHandlers.TOTPAuth;
 import org.bukkit.entity.Player;
 
 import com.drachenclon.dreg.BanManager.BanHandler;
@@ -19,7 +21,9 @@ import com.drachenclon.dreg.SaltManager.SaltBuilder;
  * Class for performing auth operations and calculations.
  */
 public final class AuthHandler {
-	
+
+	public static
+
 	/**
 	 * @see {@link #TryAuthWithIp(username, ip)}
 	 */
@@ -48,7 +52,16 @@ public final class AuthHandler {
 		return (hashInfo.GetNicknameHashAsString().equals(usernameHash)) &&
 				(hashInfo.GetIPHashAsString().equals(ipHash));
 	}
-	
+
+	public static IAuthable GetAuthHandler(PlayerHashInfo hash) {
+		switch (hash.GetAuthType()) {
+			case TOTP:
+				return new TOTPAuth();
+			default:
+				return new PasswordAuth();
+		}
+	}
+
 	public static boolean TryRegister(Player player, String password) {
 		return TryRegister(player.getName(), password, player.getAddress().getAddress().toString());
 	}
@@ -81,61 +94,6 @@ public final class AuthHandler {
 				) + ipHash + '0' + '0');
 	}
 	
-	public static boolean TryAuthWithPassword(Player player, String password) {
-		return TryAuthWithPassword(player.getName(), password);
-	}
-	public static boolean TryAuthWithPassword(String username, String password) {
-		
-		//PlayerInstance playerInstance = PlayerRepo.GetPlayerInstance(username);
-		PlayerHashInfo hashInfo;
-		try {
-			hashInfo = new PlayerHashInfo(FileParser.GetPlayerInfo(username));
-		} catch (StringCantBeValidatedException e) {
-			return false;
-		}
-		boolean result = CheckPassword(password, hashInfo);
-		
-		PlayerInstance player = PlayerRepo.GetPlayerInstance(username);
-		if (!result) {
-			hashInfo.ReduceAttempts();
-			
-			if (!HashService.CheckAttempts(hashInfo)) {
-				hashInfo.ResetAttempts();
-				
-				try {
-					String locale = "";
-					if (player != null) {
-						locale = player.GetPlayer().getLocale();
-					}
-					
-					String message = LanguageReader.GetLocalizedLine("attempts_zero", locale);
-					message = MessageHandler.GetMessageFormat(message);
-					
-					if (player != null) {
-						player.GetPlayer().kickPlayer(message);
-					}
-					BanHandler.Ban(username, message);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-			
-		} else {
-			if (player != null) {
-				hashInfo.SetIpHash(HashBuilder.GetStringHash(player.GetPlayer().getAddress().getAddress().toString()
-						+ hashInfo.GetSaltAsString()));
-			}
-			hashInfo.ResetAttempts();
-		}
-		if (player != null) {
-			HashService.UpdateHash(player, new PlayerHashInfo(hashInfo));
-		} else {
-			HashService.UpdateHash(new PlayerHashInfo(hashInfo));
-		}
-		
-		return result;
-	}
-	
 	public static void Logout(String username, boolean kick) {
 		PlayerHashInfo hashInfo = null;
 		try {
@@ -160,11 +118,6 @@ public final class AuthHandler {
 	}
 	public static void Logout(Player player, boolean kick) {
 		Logout(player.getName(), kick);
-	}
-	
-	public static boolean CheckPassword(String rawPassword, PlayerHashInfo hashInfo) {
-		String passwordHash = HashBuilder.GetStringHash(rawPassword + hashInfo.GetSaltAsString());	
-		return hashInfo.GetPasswordHashAsString().equals(passwordHash);
 	}
 	
 	/**

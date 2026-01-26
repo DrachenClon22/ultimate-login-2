@@ -1,5 +1,6 @@
 package com.drachenclon.dreg.PlayerManager.Hash;
 
+import com.drachenclon.dreg.AuthManager.AuthTypes;
 import com.drachenclon.dreg.ByteManager.ByteMath;
 import com.drachenclon.dreg.Exceptions.StringCantBeValidatedException;
 import com.drachenclon.dreg.HashManager.HashBuilder;
@@ -12,6 +13,7 @@ public final class PlayerHashInfo {
 	private byte[] _ipHash;
 	private final int _attempts;
 	private int _newAttempts;
+	private final int _authType;
 	
 	private final String _userHash;
 	
@@ -23,16 +25,19 @@ public final class PlayerHashInfo {
 		this._attempts = hash._attempts;
 		this._newAttempts = hash._newAttempts;
 		this._userHash = hash._userHash;
+		this._authType = hash._authType;
 	}
 	
 	public PlayerHashInfo(String input) throws StringCantBeValidatedException {
 		if (Validator.TryValidateHash(input)) {
 			String[] blocks = new String[5];
 			blocks[4] = input.substring(input.length() - 2);
-			int attempts = (int)blocks[4].toCharArray()[0] - 48;
+			//int attempts = (int)blocks[4].toCharArray()[0] - 48;
+			int attempts = Character.getNumericValue(blocks[4].charAt(0));
 			if (attempts < 0) {
 				attempts = 0;
 			}
+			int authType = Character.getNumericValue(blocks[4].charAt(1));
 			int blockSize = HashBuilder.GetBlockSize();
 			for (int i = 0; i < blocks.length - 1; i++) {
 				blocks[i] = input.substring((i * blockSize), (i + 1) * blockSize);
@@ -43,7 +48,8 @@ public final class PlayerHashInfo {
 			_ipHash = blocks[3].getBytes();
 			_attempts = attempts;
 			_newAttempts = _attempts;
-			
+			_authType = authType;
+
 			_userHash = input;
 		} else {
 			throw new StringCantBeValidatedException(input);
@@ -53,7 +59,11 @@ public final class PlayerHashInfo {
 	public PlayerHashInfo(byte[] input) throws StringCantBeValidatedException {
 		this(ByteMath.ByteToString(input));
 	}
-	
+
+	public AuthTypes GetAuthType() {
+		return AuthTypes.values()[_authType];
+	}
+
 	public byte[] GetSalt() {
 		return _salt;
 	}

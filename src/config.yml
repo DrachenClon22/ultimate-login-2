@@ -3,7 +3,7 @@
 # Author: DrachenClon22
 
 # Max attempts given to user, after reaching more than max-attempts user gets banned.
-# Attempts can't be more than 255.
+# Attempts can't be more than 16.
 max-attempts: 5
 # Use language of user's game instance to choose language
 language-detection: true
