@@ -1,6 +1,7 @@
 package com.drachenclon.dreg;
 
 import com.drachenclon.dreg.Commands.TabCompleter.NoTabCompleter;
+import com.drachenclon.dreg.Commands.TotpCommand;
 import com.drachenclon.dreg.VersionHandler.Version;
 import com.drachenclon.dreg.VersionHandler.VersionManager;
 import org.bukkit.Bukkit;
@@ -114,6 +115,9 @@ public class UltimateLogin extends JavaPlugin {
 
 		this.getCommand("password").setExecutor(new PasswordCommand(this));
 		this.getCommand("password").setTabCompleter(NoTabCompleter.INSTANCE);
+
+		this.getCommand("totp").setExecutor(new TotpCommand(this));
+		this.getCommand("totp").setTabCompleter(NoTabCompleter.INSTANCE);
 	}
 
 	public void AddEventListeners() {

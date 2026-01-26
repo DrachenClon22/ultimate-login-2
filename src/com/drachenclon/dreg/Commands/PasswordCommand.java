@@ -89,11 +89,11 @@ public class PasswordCommand implements CommandExecutor {
 						PlayerHashInfo hash = new PlayerHashInfo(FileParser.GetPlayerInfo(player.getName()));
 						IAuthable authType = AuthHandler.GetAuthHandler(hash);
 
-						if (!authType.isChangeable) {
-							message = LanguageReader.GetLine("password_not_changeable");
-							MessageHandler.SendMessageWithConfigValue((Player)sender, message);
-							return true;
-						}
+//						if (!authType.isChangeable) {
+////							message = LanguageReader.GetLine("password_not_changeable");
+////							MessageHandler.SendMessageWithConfigValue((Player)sender, message);
+////							return true;
+////						}
 
 						if (!authType.сheckPassword(args[1], hash)) {
 							AuthHandler.Logout(player, true);

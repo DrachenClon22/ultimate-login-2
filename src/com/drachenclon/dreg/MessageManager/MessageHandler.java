@@ -43,6 +43,16 @@ public final class MessageHandler {
 			}
 		}
 	}
+
+	public static void SendMessageWithCustomValue(Player player, String message, String variable, String value) {
+		if (player != null) {
+			String msg = LanguageReader.GetLocalizedLine(message, player.getLocale());
+			if (msg != null) {
+				player.sendMessage(GetMessageFormat(msg
+						.replace("{"+variable+"}", value)));
+			}
+		}
+	}
 	
 	public static void SendErrorMessage(Player player, String message, String error) {
 		if (player != null) {

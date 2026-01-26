@@ -13,7 +13,7 @@ public final class PlayerHashInfo {
 	private byte[] _ipHash;
 	private final int _attempts;
 	private int _newAttempts;
-	private final int _authType;
+	private int _authType;
 	
 	private final String _userHash;
 	
@@ -112,6 +112,8 @@ public final class PlayerHashInfo {
 	public void SetPasswordHash(String password) {
 		_passwordHash = password.getBytes();
 	}
+
+	public void SetAuthType(AuthTypes type) { _authType = type.getId(); }
 	
 	public void ResetAttempts() {
 		_newAttempts = 0;

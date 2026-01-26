@@ -1,5 +1,4 @@
 # Ultimate Login plugin
-# Current version: 2.2.0
 # Author: DrachenClon22
 
 # Max attempts given to user, after reaching more than max-attempts user gets banned.
@@ -59,7 +58,9 @@ lang:
     user_does_not_exist: "&cUser &6{user} &cdoes not exist in database"
     to_set_yourself: "&cTo change your own password, use &7/password change &c command"
     plugin_reloaded: "&7[UltimateLogin] &6Plugin reloaded"
-    password_not_changeable: "&cAuth type is not supposed to have changeable password!"
+    totp_code: "&7Auth token: &6{totp_code}"
+    totp_enabled: "&aOne-time code login has been enabled!"
+    totp_disabled: "&cOne-time code login has been disabled!"
     try_totp: "&7To improve your account security, use a one-time code to log in: &6/totp enable &7or &6/totp help"
   ru:
     use_register_chat: "&7Чтобы зарегистрироваться, используй &6/register <пароль> <пароль>"
@@ -87,5 +88,7 @@ lang:
     user_does_not_exist: "&cИгрок &6{user} &cне зарегистрирован"
     to_set_yourself: "&cЧтобы изменить свой пароль, используй &7/password change"
     plugin_reloaded: "&7[UltimateLogin] &6Плагин перезагружен"
-    password_not_changeable: "&cТип авторизации не предусматривает смену пароля!"
+    totp_code: "&7Токен для авторизации: &6{totp_code}"
+    totp_enabled: "&aВход по одноразовому коду включен!"
+    totp_disabled: "&cВход по одноразовому коду отключен!"
     try_totp: "&7Для повышения безопасности аккаунта, используйте одноразовый код для входа: &6/totp enable &7или &6/totp help"
