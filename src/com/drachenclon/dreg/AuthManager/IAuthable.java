@@ -1,8 +1,12 @@
 package com.drachenclon.dreg.AuthManager;
 
+import com.drachenclon.dreg.PlayerManager.Hash.PlayerHashInfo;
 import org.bukkit.entity.Player;
 
 public interface IAuthable {
+    public boolean isChangeable = false;
+
     public boolean tryAuth(String username, String input);
     public boolean tryAuth(Player player, String password);
+    public boolean checkPassword(String username, PlayerHashInfo hash);
 }

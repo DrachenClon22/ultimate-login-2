@@ -1,5 +1,6 @@
 package com.drachenclon.dreg.Commands;
 
+import com.drachenclon.dreg.AuthManager.IAuthable;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -86,7 +87,15 @@ public class PasswordCommand implements CommandExecutor {
 				case ("change"): {
 					if (player != null) {
 						PlayerHashInfo hash = new PlayerHashInfo(FileParser.GetPlayerInfo(player.getName()));
-						if (!AuthHandler.CheckPassword(args[1], hash)) {
+						IAuthable authType = AuthHandler.GetAuthHandler(hash);
+
+						if (!authType.isChangeable) {
+							message = LanguageReader.GetLine("password_not_changeable");
+							MessageHandler.SendMessageWithConfigValue((Player)sender, message);
+							return true;
+						}
+
+						if (!authType.checkPassword(args[1], hash)) {
 							AuthHandler.Logout(player, true);
 							return false;
 						}

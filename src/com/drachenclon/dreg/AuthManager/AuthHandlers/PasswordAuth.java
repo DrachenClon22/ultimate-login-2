@@ -14,6 +14,9 @@ import com.drachenclon.dreg.PlayerManager.PlayerRepo;
 import org.bukkit.entity.Player;
 
 public class PasswordAuth implements IAuthable {
+
+    public boolean isChangeable = true;
+
     @Override
     public boolean tryAuth(String username, String input) {
         return TryAuthWithPassword(username, input);
@@ -78,7 +81,7 @@ public class PasswordAuth implements IAuthable {
 
         return result;
     }
-    private static boolean CheckPassword(String rawPassword, PlayerHashInfo hashInfo) {
+    public boolean checkPassword(String rawPassword, PlayerHashInfo hashInfo) {
         String passwordHash = HashBuilder.GetStringHash(rawPassword + hashInfo.GetSaltAsString());
         return hashInfo.GetPasswordHashAsString().equals(passwordHash);
     }

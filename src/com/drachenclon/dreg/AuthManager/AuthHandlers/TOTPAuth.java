@@ -1,6 +1,7 @@
 package com.drachenclon.dreg.AuthManager.AuthHandlers;
 
 import com.drachenclon.dreg.AuthManager.IAuthable;
+import com.drachenclon.dreg.PlayerManager.Hash.PlayerHashInfo;
 import org.bukkit.entity.Player;
 
 public class TOTPAuth implements IAuthable {
@@ -11,6 +12,11 @@ public class TOTPAuth implements IAuthable {
 
     @Override
     public boolean tryAuth(Player player, String input) {
+        return false;
+    }
+
+    @Override
+    public boolean checkPassword(String username, PlayerHashInfo hash) {
         return false;
     }
 }
