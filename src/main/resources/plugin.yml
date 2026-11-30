@@ -6,7 +6,7 @@ author: DrachenClon22
 description: Ultimate login plugin for paranoia admins or offline servers.
 
 main: com.drachenclon.dreg.UltimateLogin
-api-version: '1.20'
+api-version: '26.2'
 
 commands:
   register:
