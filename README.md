@@ -1,7 +1,7 @@
 # Minecraft Ultimate Login 2 plugin
 
-- UltimateLogin 2.2.1
-- Target Version: 1.20+
+- UltimateLogin 2.3
+- Paper Version: 26.3
 - Author: DrachenClon22
 - Supported Languages: English, Russian
 
