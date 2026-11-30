@@ -59,6 +59,7 @@ lang:
     user_does_not_exist: "&cUser &6{user} &cdoes not exist in database"
     to_set_yourself: "&cTo change your own password, use &7/password change &c command"
     plugin_reloaded: "&7[UltimateLogin] &6Plugin reloaded"
+    kick_already_on_server: "Player is already on the server!"
   ru:
     use_register_chat: "&7Чтобы зарегистрироваться, используй &6/register <пароль> <пароль>"
     use_login_chat: "&7Чтобы войти, используй &6/login <пароль>"
@@ -85,3 +86,4 @@ lang:
     user_does_not_exist: "&cИгрок &6{user} &cне зарегистрирован"
     to_set_yourself: "&cЧтобы изменить свой пароль, используй &7/password change"
     plugin_reloaded: "&7[UltimateLogin] &6Плагин перезагружен"
+    kick_already_on_server: "Игрок уже на сервере!"
