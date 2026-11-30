@@ -9,7 +9,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -21,6 +23,8 @@ import com.drachenclon.dreg.Exceptions.StringCantBeValidatedException;
 import com.drachenclon.dreg.FileManager.FileParser;
 import com.drachenclon.dreg.MessageManager.MessageHandler;
 import com.drachenclon.dreg.PlayerManager.Hash.PlayerHashInfo;
+
+import net.kyori.adventure.text.Component;
 
 public final class PlayerRepo implements Listener {
 	public static HashSet<PlayerInstance> UnauthPlayers = new HashSet<PlayerInstance>();
@@ -108,6 +112,19 @@ public final class PlayerRepo implements Listener {
 		return null;
 	}
 	
+	@EventHandler(priority = EventPriority.LOWEST)
+	public void onPreLogin(AsyncPlayerPreLoginEvent event) {
+		String name = event.getName();
+
+		Player existingPlayer = Bukkit.getPlayerExact(name);
+		if (existingPlayer != null) {
+			event.disallow(
+				AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
+				Component.text(LanguageReader.GetLine("kick_already_on_server")));
+			return;
+		}
+	}
+
 	@EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
 		Player player = event.getPlayer();
